@@ -1,0 +1,549 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --dizzi-canvas: #f7f6f2;
+    --dizzi-backdrop: #eae9e4;
+    --dizzi-surface: #eeece6;
+    --dizzi-surface-soft: #f1efe9;
+    --dizzi-ink: #111111;
+    --dizzi-muted: #767570;
+    --dizzi-subtle: #b5b4ae;
+    --dizzi-hairline: rgba(17, 17, 17, 0.08);
+    --dizzi-accent: #e25838;
+    --dizzi-mint: #b6e5cf;
+    --dizzi-nav-bg: #111111;
+    --dizzi-nav-pill: #f7f6f2;
+    --dizzi-nav-ink-active: #111111;
+    --dizzi-nav-ink-inactive: #f7f6f2;
+
+    /* Motion system constants */
+    --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-move: cubic-bezier(0.4, 0, 0.2, 1);
+    --dur-tap: 120ms;
+    --dur-press: 160ms;
+    --dur-screen: 320ms;
+    --dur-morph: 420ms;
+    --dur-month: 380ms;
+    --dur-theme: 450ms;
+    --dur-blink: 140ms;
+    --dur-tail: 2.8s;
+  }
+
+  .dark {
+    --dizzi-canvas: #171717;
+    --dizzi-backdrop: #0d0d0d;
+    --dizzi-surface: #202020;
+    --dizzi-surface-soft: #242424;
+    --dizzi-ink: #f3f2ee;
+    --dizzi-muted: #8e8d88;
+    --dizzi-subtle: #4c4c49;
+    --dizzi-hairline: rgba(243, 242, 238, 0.09);
+    --dizzi-accent: #e25838;
+    --dizzi-mint: #b6e5cf;
+    --dizzi-nav-bg: #0c0c0c;
+    --dizzi-nav-pill: #f3f2ee;
+    --dizzi-nav-ink-active: #111111;
+    --dizzi-nav-ink-inactive: #a9a8a2;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--dizzi-backdrop);
+    color: var(--dizzi-ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    transition:
+      background-color var(--dur-theme) var(--ease-move),
+      color var(--dur-theme) var(--ease-move);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-mono-dizzi {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.timeline-hatch {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    var(--dizzi-ink) 0px,
+    var(--dizzi-ink) 1.5px,
+    transparent 1.5px,
+    transparent 4.5px
+  );
+  opacity: 0.72;
+  transition: opacity var(--dur-theme) var(--ease-move);
+}
+
+.dark .timeline-hatch {
+  opacity: 0.65;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth theme morphing helper for surfaces */
+.theme-morph {
+  transition:
+    background-color var(--dur-theme) var(--ease-move),
+    color var(--dur-theme) var(--ease-move),
+    border-color var(--dur-theme) var(--ease-move),
+    box-shadow var(--dur-theme) var(--ease-move);
+}
+
+/* Micro button press feedback */
+.dizzi-tap {
+  transition:
+    transform var(--dur-tap) var(--ease-enter),
+    background-color var(--dur-press) var(--ease-move),
+    color var(--dur-press) var(--ease-move),
+    opacity var(--dur-tap) var(--ease-move);
+}
+.dizzi-tap:active {
+  transform: scale(0.97);
+}
+
+.dizzi-door-tap {
+  transition:
+    transform var(--dur-press) var(--ease-enter),
+    background-color var(--dur-press) var(--ease-move);
+}
+.dizzi-door-tap:active {
+  transform: scale(0.985);
+}
+
+/* Dizzi cat life animations (transform & opacity only) */
+@keyframes dizziTailSway {
+  0%, 100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes dizziEarFlop {
+  0% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(12deg);
+  }
+  66% {
+    transform: rotate(-3deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes dizziBreathe {
+  0%, 100% {
+    transform: scaleY(1) translateY(0px);
+  }
+  50% {
+    transform: scaleY(1.015) translateY(-0.6px);
+  }
+}
+
+@keyframes dizziSleepZ {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.9);
+  }
+  35% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(5px, -12px, 0) scale(1.06);
+  }
+}
+
+/* Screen & sheet choreography */
+@keyframes dizziScreenEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dizziCrossfade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 5px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dizziRowEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes dizziSheetIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes dizziSheetOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+  }
+}
+
+@keyframes dizziDetailZoom {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes dizziStaggerUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Reflect card slide from right with subtle 0.5deg tilt settling flat */
+@keyframes dizziReflectCardIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0) rotate(0.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+/* Calendar month slides */
+@keyframes dizziMonthNext {
+  0% {
+    opacity: 0;
+    transform: translate3d(22px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dizziMonthPrev {
+  0% {
+    opacity: 0;
+    transform: translate3d(-22px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dizziDotPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes dizziSoftPulseOnce {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: scale(1.13);
+    opacity: 0.92;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes dizziHeartPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes dizziCheckDraw {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dizziRecordPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+}
+
+@keyframes dizziToastIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes dizziRippleRing {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.82);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+}
+
+@keyframes dizziCountMorph {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dizziFadeOnly {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.dizzi-tail {
+  transform-box: view-box;
+  transform-origin: 126px 124px;
+  animation: dizziTailSway var(--dur-tail) var(--ease-move) infinite;
+}
+
+.dizzi-ear-flop {
+  transform-box: view-box;
+  transform-origin: 108px 50px;
+  animation: dizziEarFlop 420ms var(--ease-enter);
+}
+
+.dizzi-breathe {
+  transform-box: view-box;
+  transform-origin: 84px 148px;
+  animation: dizziBreathe 3.8s var(--ease-move) infinite;
+}
+
+.dizzi-sleep-z {
+  animation: dizziSleepZ 3.2s var(--ease-move) infinite;
+}
+
+.dizzi-screen-enter {
+  animation: dizziScreenEnter var(--dur-screen) var(--ease-enter) both;
+}
+
+.dizzi-crossfade {
+  animation: dizziCrossfade 260ms var(--ease-enter) both;
+}
+
+.dizzi-row-enter {
+  animation: dizziRowEnter 320ms var(--ease-enter) both;
+}
+
+.dizzi-sheet-enter {
+  animation: dizziSheetIn var(--dur-screen) var(--ease-enter) both;
+}
+
+.dizzi-sheet-exit {
+  animation: dizziSheetOut 220ms var(--ease-move) forwards;
+}
+
+.dizzi-detail-zoom {
+  animation: dizziDetailZoom var(--dur-morph) var(--ease-enter) both;
+}
+
+.dizzi-stagger-up {
+  animation: dizziStaggerUp 280ms var(--ease-enter) both;
+}
+
+.dizzi-reflect-enter {
+  animation: dizziReflectCardIn var(--dur-month) var(--ease-enter) both;
+}
+
+.dizzi-month-next {
+  animation: dizziMonthNext var(--dur-month) var(--ease-enter) both;
+}
+
+.dizzi-month-prev {
+  animation: dizziMonthPrev var(--dur-month) var(--ease-enter) both;
+}
+
+.dizzi-dot-pop {
+  animation: dizziDotPop 300ms var(--ease-enter) both;
+}
+
+.dizzi-pulse-once {
+  animation: dizziSoftPulseOnce 420ms var(--ease-enter) 1;
+}
+
+.dizzi-heart-pop {
+  animation: dizziHeartPop 260ms var(--ease-enter) 1;
+}
+
+.dizzi-check-path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: dizziCheckDraw 260ms var(--ease-enter) both;
+}
+
+.dizzi-rec-pulse {
+  animation: dizziRecordPulse 1.1s var(--ease-move) infinite;
+}
+
+.dizzi-toast-in {
+  animation: dizziToastIn 280ms var(--ease-enter) both;
+}
+
+.dizzi-ripple-ring {
+  animation: dizziRippleRing 420ms var(--ease-enter) forwards;
+}
+
+.dizzi-count-morph {
+  animation: dizziCountMorph 240ms var(--ease-enter) both;
+}
+
+/* Dizzi Labs motion-off toggle & OS prefers-reduced-motion: fade only, no slide, no loop sway */
+.dizzi-no-motion .dizzi-tail,
+.dizzi-no-motion .dizzi-ear-flop,
+.dizzi-no-motion .dizzi-breathe,
+.dizzi-no-motion .dizzi-sleep-z,
+.dizzi-no-motion .dizzi-pulse-once,
+.dizzi-no-motion .dizzi-heart-pop,
+.dizzi-no-motion .dizzi-ripple-ring {
+  animation: none !important;
+}
+.dizzi-no-motion .dizzi-screen-enter,
+.dizzi-no-motion .dizzi-sheet-enter,
+.dizzi-no-motion .dizzi-detail-zoom,
+.dizzi-no-motion .dizzi-stagger-up,
+.dizzi-no-motion .dizzi-reflect-enter,
+.dizzi-no-motion .dizzi-month-next,
+.dizzi-no-motion .dizzi-month-prev,
+.dizzi-no-motion .dizzi-dot-pop,
+.dizzi-no-motion .dizzi-row-enter,
+.dizzi-no-motion .dizzi-crossfade,
+.dizzi-no-motion .dizzi-count-morph {
+  animation: dizziFadeOnly 180ms ease both !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dizzi-tail,
+  .dizzi-ear-flop,
+  .dizzi-breathe,
+  .dizzi-sleep-z,
+  .dizzi-pulse-once,
+  .dizzi-heart-pop,
+  .dizzi-ripple-ring,
+  .dizzi-rec-pulse {
+    animation: none !important;
+  }
+
+  .dizzi-screen-enter,
+  .dizzi-sheet-enter,
+  .dizzi-detail-zoom,
+  .dizzi-stagger-up,
+  .dizzi-reflect-enter,
+  .dizzi-month-next,
+  .dizzi-month-prev,
+  .dizzi-dot-pop,
+  .dizzi-row-enter,
+  .dizzi-crossfade,
+  .dizzi-count-morph {
+    animation: dizziFadeOnly 180ms ease both !important;
+  }
+
+  .theme-morph,
+  .dizzi-tap,
+  .dizzi-door-tap {
+    transition-duration: 120ms !important;
+  }
+}
+
+/* Fluid cat motion toggle off: cat rests, UI motion stays */
+.fluid-cat-off .dizzi-tail,.fluid-cat-off .dizzi-breathe,.fluid-cat-off .dizzi-ear-flop{animation:none !important;}
