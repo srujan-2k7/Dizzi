@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/srujan-2k7/Dizzi/releases/tag/v1.0.2"><strong>Download Dizzi v1.0.2</strong></a>
+  <a href="https://github.com/srujan-2k7/Dizzi/releases/tag/v1.0.3"><strong>Download Dizzi v1.0.3</strong></a>
 </p>
 
 ## Screenshots
@@ -53,7 +53,7 @@ Dizzi is a small offline journal made for capturing a thought before it slips aw
 
 ## Download
 
-Get the Android app from the [v1.0.2 release](https://github.com/srujan-2k7/Dizzi/releases/tag/v1.0.2) and install the APK on your phone. Dizzi works fully offline after that.
+Get the Android app from the [v1.0.3 release](https://github.com/srujan-2k7/Dizzi/releases/tag/v1.0.3) and install the APK on your phone. Dizzi works fully offline after that.
 
 ## How it is built
 

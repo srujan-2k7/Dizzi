@@ -62,9 +62,6 @@ export interface DizziSettings {
   quoteCategories: QuoteCategory[];
   dailyQuoteTime: string;
   widgetStyle: WidgetStyle;
-  googleConnected: boolean;
-  googleEmail: string;
-  googleName: string;
   labsMotion: boolean;
   notificationsEnabled: boolean;
   randomNudges: boolean;

@@ -84,7 +84,7 @@ export function HomeView({
   const dateLabel = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
   const timeText = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
   const activeName =
-    settings.displayName?.trim() || (settings.googleConnected ? settings.googleName : '');
+    settings.displayName?.trim() || '';
   const greeting = getGreetingByHour(now.getHours(), true, activeName);
 
   const todayEntries = useMemo(() => {

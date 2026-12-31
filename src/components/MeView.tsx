@@ -67,7 +67,7 @@ export function MeView({
 
   // Inline name edit state (no account required)
   const resolvedName =
-    settings.displayName?.trim() || (settings.googleConnected ? settings.googleName : 'Dizzi');
+    settings.displayName?.trim() || 'Dizzi';
   const [editingName, setEditingName] = useState(false);
   const [nameDraft, setNameDraft] = useState(settings.displayName ?? '');
 
@@ -258,9 +258,7 @@ export function MeView({
         )}
 
         <p className="mt-1 text-[14px] text-[#767570] dark:text-[#8E8D88]">
-          {settings.googleConnected
-            ? settings.googleEmail
-            : 'Tap name to edit. Works offline.'}
+          Tap name to edit. No account needed. Works offline.
         </p>
 
         {/* Quiet tabular metrics with spacing only */}
@@ -291,28 +289,6 @@ export function MeView({
           {notice}
         </div>
       )}
-
-      {/* Optional Google Sign-In visual */}
-      <section className="mt-6 px-6">
-        <button
-          type="button"
-          onClick={() => {
-            const next = !settings.googleConnected;
-            onUpdateSettings({ googleConnected: next });
-            showNotice(
-              next
-                ? 'Prototype preview connected locally.'
-                : 'Switched back to offline guest mode.'
-            );
-          }}
-          className="dizzi-tap theme-morph flex h-12 w-full items-center justify-center rounded-full bg-[#EFECE5] dark:bg-[#202020] text-[14px] font-medium text-[#111111] dark:text-[#F3F2EE] hover:bg-[#E7E3DA] dark:hover:bg-[#292929]"
-        >
-          {settings.googleConnected ? 'Disconnect Google preview' : 'Continue with Google'}
-        </button>
-        <p className="mt-2 text-center text-[12px] text-[#8E8D88] dark:text-[#787772]">
-          Optional visual setting. Everything stays on your device.
-        </p>
-      </section>
 
       {/* Widgets preview link */}
       <section className="mt-7 px-6">

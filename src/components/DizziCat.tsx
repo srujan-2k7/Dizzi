@@ -10,6 +10,8 @@ interface DizziCatProps {
   inverted?: boolean;
   eyesOnly?: boolean;
   tilt?: number;
+  /** Splash intro: one early blink and ear flop shortly after mount. */
+  intro?: boolean;
 }
 
 /**
@@ -25,6 +27,7 @@ export function DizziCat({
   inverted = false,
   eyesOnly = false,
   tilt = 0,
+  intro = false,
 }: DizziCatProps) {
   const [flopKey, setFlopKey] = useState(0);
   const [blinking, setBlinking] = useState(false);
@@ -50,13 +53,33 @@ export function DizziCat({
       }, delay);
     };
 
-    scheduleBlink();
+    if (intro) {
+      // One gentle blink during the splash, then normal rhythm.
+      blinkTimeout = window.setTimeout(() => {
+        if (cancelled) return;
+        setBlinking(true);
+        reopenTimeout = window.setTimeout(() => {
+          if (cancelled) return;
+          setBlinking(false);
+          scheduleBlink();
+        }, 150);
+      }, 430);
+    } else {
+      scheduleBlink();
+    }
     return () => {
       cancelled = true;
       if (blinkTimeout) window.clearTimeout(blinkTimeout);
       if (reopenTimeout) window.clearTimeout(reopenTimeout);
     };
-  }, [mood]);
+  }, [mood, intro]);
+
+  // Splash ear flop once, shortly after mount
+  useEffect(() => {
+    if (!intro) return;
+    const t = window.setTimeout(() => setFlopKey((k) => k + 1), 300);
+    return () => window.clearTimeout(t);
+  }, [intro]);
 
   // Subtle eye tracking limited to 4px following pointer or touch
   useEffect(() => {

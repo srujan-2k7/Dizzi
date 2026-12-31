@@ -547,3 +547,51 @@
 
 /* Fluid cat motion toggle off: cat rests, UI motion stays */
 .fluid-cat-off .dizzi-tail,.fluid-cat-off .dizzi-breathe,.fluid-cat-off .dizzi-ear-flop{animation:none !important;}
+
+/* Splash intro: fade rise cat, staggered wordmark, soft dot pulse, morph out.
+   Total sequence under 1.2s, transform and opacity only, nothing pops. */
+@keyframes dizziSplashCatIn {
+  0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.96); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes dizziSplashLetterIn {
+  0% { opacity: 0; transform: translate3d(0, 8px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes dizziSplashDotPulse {
+  0% { opacity: 0; transform: scale(0.6); }
+  45% { opacity: 1; transform: scale(1.25); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes dizziSplashTaglineIn {
+  0% { opacity: 0; transform: translate3d(0, 6px, 0); letter-spacing: 0.3em; }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); letter-spacing: 0.22em; }
+}
+.dizzi-splash { transition: opacity 340ms cubic-bezier(0.4, 0, 0.2, 1); }
+.dizzi-splash-leaving { opacity: 0; pointer-events: none; }
+.dizzi-splash-leaving .dizzi-splash-cat {
+  transform: translate3d(0, -10px, 0) scale(0.97);
+  transition: transform 340ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.dizzi-splash-cat { animation: dizziSplashCatIn 560ms cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform, opacity; }
+.dizzi-splash-letter { display: inline-block; animation: dizziSplashLetterIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.dizzi-splash-dot { display: inline-block; transform-origin: 50% 85%; animation: dizziSplashDotPulse 520ms cubic-bezier(0.22, 1, 0.36, 1) 470ms both; }
+.dizzi-splash-tagline { animation: dizziSplashTaglineIn 520ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both; }
+
+/* Fluid cat motion off or reduced motion: splash is a simple fade only. */
+.fluid-cat-off .dizzi-splash-cat,
+.fluid-cat-off .dizzi-splash-letter,
+.fluid-cat-off .dizzi-splash-dot,
+.fluid-cat-off .dizzi-splash-tagline {
+  animation: dizziFadeOnly 240ms ease both !important;
+}
+.fluid-cat-off .dizzi-splash-leaving .dizzi-splash-cat { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .dizzi-splash-cat,
+  .dizzi-splash-letter,
+  .dizzi-splash-dot,
+  .dizzi-splash-tagline {
+    animation: dizziFadeOnly 200ms ease both !important;
+  }
+  .dizzi-splash-leaving .dizzi-splash-cat { transform: none; }
+}

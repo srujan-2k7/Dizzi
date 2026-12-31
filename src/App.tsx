@@ -41,8 +41,14 @@ export default function App() {
   const [savedQuoteIds, setSavedQuoteIds] = useState<string[]>(() => loadSavedQuoteIds());
   const [activeTab, setActiveTab] = useState<TabRoute>('home');
   const [showWidgets, setShowWidgets] = useState(false);
+  // Splash: gentle intro, then fade and morph into home. Total under 1.2s.
   const [splash, setSplash] = useState(true);
-  useEffect(() => { const t = window.setTimeout(() => setSplash(false), 950); return () => window.clearTimeout(t); }, []);
+  const [splashLeaving, setSplashLeaving] = useState(false);
+  useEffect(() => {
+    const leave = window.setTimeout(() => setSplashLeaving(true), 780);
+    const gone = window.setTimeout(() => setSplash(false), 1120);
+    return () => { window.clearTimeout(leave); window.clearTimeout(gone); };
+  }, []);
 
   const [captureDraft, setCaptureDraft] = useState<CaptureDraft | null>(null);
   const [detailEntryId, setDetailEntryId] = useState<string | null>(null);
@@ -401,10 +407,20 @@ export default function App() {
         )}
 
         {splash && (
-          <div className="fixed inset-0 z-[70] mx-auto flex max-w-[430px] flex-col items-center justify-center bg-[#F7F6F2] dark:bg-[#171717] transition-opacity duration-500" style={{opacity: 1}}>
-            <DizziCat size={150} mood="waiting" inverted={isDark} />
-            <p className="mt-2 text-[34px] font-bold tracking-[-0.04em] text-[#111111] dark:text-[#F3F2EE]">Dizzi<span className="text-[#E25838]">.</span></p>
-            <p className="mt-1 font-mono-dizzi text-[11px] uppercase tracking-[0.22em] text-[#8E8D88]">Less but better</p>
+          <div
+            aria-hidden="true"
+            className={`dizzi-splash fixed inset-0 z-[70] mx-auto flex max-w-[430px] flex-col items-center justify-center bg-[#F7F6F2] dark:bg-[#171717] ${splashLeaving ? 'dizzi-splash-leaving' : ''}`}
+          >
+            <div className="dizzi-splash-cat">
+              <DizziCat size={150} mood="waiting" inverted={isDark} intro={settings.labsMotion} />
+            </div>
+            <p className="mt-2 text-[34px] font-bold tracking-[-0.04em] text-[#111111] dark:text-[#F3F2EE]" aria-label="Dizzi.">
+              {'Dizzi'.split('').map((letter, i) => (
+                <span key={i} className="dizzi-splash-letter" style={{ animationDelay: `${180 + i * 55}ms` }}>{letter}</span>
+              ))}
+              <span className="dizzi-splash-dot text-[#E25838]">.</span>
+            </p>
+            <p className="dizzi-splash-tagline mt-1 font-mono-dizzi text-[11px] uppercase tracking-[0.22em] text-[#8E8D88]">Less but better</p>
           </div>
         )}
         {/* Fresh start toast */}

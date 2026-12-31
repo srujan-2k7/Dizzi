@@ -48,7 +48,13 @@ export function loadSettings(): DizziSettings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (!raw) return DEFAULT_SETTINGS;
-    return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    // Keep only known settings keys so legacy account-preview fields from
+    // older builds are dropped on upgrade. All user data stays untouched.
+    const known = Object.fromEntries(
+      Object.entries(parsed).filter(([key]) => key in DEFAULT_SETTINGS)
+    );
+    return { ...DEFAULT_SETTINGS, ...known } as DizziSettings;
   } catch {
     return DEFAULT_SETTINGS;
   }
